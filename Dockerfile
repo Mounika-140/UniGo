@@ -10,7 +10,8 @@ WORKDIR /build
 COPY backend/pom.xml ./
 COPY backend/src ./src
 COPY --from=frontend-build /frontend/dist/ ./src/main/resources/static/
-RUN mvn -B -DskipTests package
+COPY maven-settings.xml /tmp/maven-settings.xml
+RUN mvn -s /tmp/maven-settings.xml -B -DskipTests package
 
 FROM eclipse-temurin:17-jre-alpine
 WORKDIR /app
