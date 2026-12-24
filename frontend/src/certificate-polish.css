@@ -1,0 +1,148 @@
+
+/* SUPER ADMIN CERTIFICATE FINAL POLISH */
+
+.unigo-certificate-polish {
+    min-width:0;
+}
+
+.unigo-certificate-polish > section {
+    gap:16px!important;
+}
+
+/* Compact introduction banner */
+
+.unigo-certificate-polish [class$="-hero"] {
+    padding:22px 28px!important;
+    min-height:unset!important;
+    margin-bottom:16px!important;
+}
+
+.unigo-certificate-polish [class$="-hero"] h2 {
+    font-size:28px!important;
+    margin:7px 0!important;
+}
+
+.unigo-certificate-polish [class$="-hero"] p {
+    margin:0!important;
+    line-height:1.5!important;
+}
+
+.unigo-certificate-polish [class$="-hero-icon"] {
+    width:66px!important;
+    height:66px!important;
+    display:grid!important;
+    place-items:center!important;
+}
+
+/* Centre statistic icons */
+
+.unigo-certificate-polish [class$="-stats"] {
+    gap:14px!important;
+    margin-bottom:16px!important;
+}
+
+.unigo-certificate-polish [class$="-stat"] {
+    min-height:94px!important;
+    padding:16px 20px!important;
+    align-items:center!important;
+}
+
+.unigo-certificate-polish [class$="-stat"] [class*="icon"] {
+    display:grid!important;
+    place-items:center!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:46px!important;
+    height:46px!important;
+    flex-shrink:0!important;
+}
+
+.unigo-certificate-polish [class$="-stat"] svg {
+    display:block!important;
+    width:23px!important;
+    height:23px!important;
+    margin:auto!important;
+}
+
+.unigo-certificate-polish [class$="-stat"] small,
+.unigo-certificate-polish [class$="-stat"] [class$="-label"] {
+    letter-spacing:.3px!important;
+    text-transform:none!important;
+    font-size:12px!important;
+    font-weight:500!important;
+}
+
+/* Compact filters and directory spacing */
+
+.unigo-certificate-polish [class$="-filters"] {
+    padding:14px 18px!important;
+    margin-bottom:16px!important;
+    gap:12px!important;
+}
+
+.unigo-certificate-polish [class$="-heading"] {
+    margin-bottom:12px!important;
+}
+
+.unigo-certificate-polish [class$="-heading"] h3 {
+    margin-bottom:4px!important;
+}
+
+.unigo-certificate-polish [class$="-grid"] {
+    gap:16px!important;
+}
+
+/* Hide sidebar scrollbar without disabling scrolling */
+
+body:has(.unigo-certificate-polish) aside {
+    scrollbar-width:none!important;
+    -ms-overflow-style:none;
+}
+
+body:has(.unigo-certificate-polish) aside::-webkit-scrollbar {
+    display:none!important;
+    width:0!important;
+}
+
+/* Responsive adjustments */
+
+@media(max-width:600px) {
+    .unigo-certificate-polish [class$="-hero"] {
+        padding:18px!important;
+    }
+
+    .unigo-certificate-polish [class$="-hero"] h2 {
+        font-size:23px!important;
+    }
+
+    .unigo-certificate-polish [class$="-stat"] {
+        padding:12px!important;
+    }
+
+    .unigo-certificate-polish [class$="-filters"] {
+        padding:12px!important;
+    }
+}
+
+/* CERTIFICATE STATISTICS ICON ALIGNMENT */
+
+.unigo-certificate-polish [class*="stat"] [class*="icon"] {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+    padding: 0 !important;
+}
+
+.unigo-certificate-polish [class*="stat"] [class*="icon"] svg {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 24px !important;
+    height: 24px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #164b39 !important;
+}
+

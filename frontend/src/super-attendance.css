@@ -1,0 +1,277 @@
+
+/* SUPER ADMIN ATTENDANCE */
+
+.sa-attendance-grid {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    gap:22px!important;
+    align-items:start;
+    width:100%;
+}
+
+.sa-attendance-grid * {
+    box-sizing:border-box;
+}
+
+.sa-attendance-grid > * {
+    min-width:0;
+}
+
+.sa-attendance-grid .av-scanner-panel,
+.sa-attendance-grid .av-recent {
+    background:#fff!important;
+    border:1px solid #dce6df!important;
+    border-radius:14px!important;
+    padding:24px!important;
+    margin:0!important;
+}
+
+.sa-attendance-grid .av-scanner-heading {
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:22px;
+}
+
+.sa-attendance-grid .av-scanner-icon {
+    display:grid;
+    place-items:center;
+    width:48px;
+    height:48px;
+    background:#e6f0e8;
+    color:#164b39;
+    border-radius:11px;
+    flex-shrink:0;
+}
+
+.sa-attendance-grid .av-scanner-heading h3 {
+    font-size:19px!important;
+    color:#164b39!important;
+    margin:0 0 5px!important;
+}
+
+.sa-attendance-grid .av-scanner-heading p {
+    color:#718177;
+    font-size:12px;
+    line-height:1.6;
+    margin:0!important;
+}
+
+/* Remove nested scanner card */
+
+.sa-attendance-grid .av-scanner-panel > article.box {
+    border:0!important;
+    box-shadow:none!important;
+    background:transparent!important;
+    padding:0!important;
+    margin:0!important;
+}
+
+.sa-attendance-grid .av-scanner-panel article > h3:first-child {
+    display:none;
+}
+
+.sa-attendance-grid .av-scanner-panel article > h3:last-child {
+    display:none;
+}
+
+/* Camera area */
+
+.sa-attendance-grid .reader {
+    width:100%!important;
+    max-width:100%!important;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.sa-attendance-grid .reader:empty {
+    min-height:170px;
+    display:grid;
+    place-items:center;
+    background:#edf4ee;
+    border:1px dashed #a8c1ae;
+    margin-bottom:18px;
+}
+
+.sa-attendance-grid .reader:empty::before {
+    content:"QR scanner ready";
+    color:#164b39;
+    font-size:15px;
+    font-weight:600;
+}
+
+.sa-attendance-grid video {
+    width:100%!important;
+    max-height:300px;
+    object-fit:contain;
+    border-radius:10px;
+}
+
+.sa-attendance-grid .av-scanner-panel .row {
+    display:flex!important;
+    flex-wrap:wrap;
+    gap:10px!important;
+    align-items:center;
+}
+
+.sa-attendance-grid .av-scanner-panel .row > button {
+    flex:1;
+    min-height:43px;
+    border-radius:8px!important;
+    font-size:13px!important;
+}
+
+.sa-attendance-grid .av-scanner-panel .row > label {
+    width:100%;
+    margin-top:8px;
+    font-size:12px;
+    font-weight:600;
+    color:#405a48;
+}
+
+.sa-attendance-grid button:disabled {
+    opacity:.45;
+    cursor:not-allowed;
+}
+
+/* QR image upload */
+
+.sa-attendance-grid input[type="file"] {
+    width:100%!important;
+    min-width:0!important;
+    background:#f4f8f4!important;
+    border:1px dashed #a8c1ae!important;
+    border-radius:9px!important;
+    padding:14px!important;
+    margin-top:8px;
+    font-size:12px!important;
+}
+
+.sa-attendance-grid input[type="file"]::file-selector-button {
+    background:#dcebe0;
+    color:#164b39;
+    border:0;
+    border-radius:6px;
+    padding:9px 12px;
+    margin-right:10px;
+    cursor:pointer;
+}
+
+/* Manual check-in */
+
+.sa-attendance-grid form {
+    width:100%!important;
+    max-width:none!important;
+    margin:20px 0 0!important;
+    padding:20px 0 0!important;
+    border:0!important;
+    border-top:1px solid #dce6df!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    background:transparent!important;
+}
+
+.sa-attendance-grid form label {
+    font-size:12px!important;
+    font-weight:600;
+    color:#405a48;
+}
+
+.sa-attendance-grid form input {
+    width:100%!important;
+    min-height:44px;
+    border:1px solid #dce6df!important;
+    border-radius:8px!important;
+    margin-top:8px;
+}
+
+.sa-attendance-grid form button {
+    width:100%;
+    min-height:44px;
+    background:#164b39!important;
+    color:white!important;
+    border-radius:8px!important;
+    margin-top:12px;
+}
+
+/* Attendance progress */
+
+.sa-attendance-grid .av-recent {
+    min-height:350px;
+}
+
+.sa-attendance-grid .av-attendance-progress {
+    background:#edf4ee!important;
+    border:1px solid #dce6df;
+    padding:20px!important;
+    border-radius:11px!important;
+    margin-bottom:22px!important;
+}
+
+.sa-attendance-grid .av-progress-heading {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    color:#164b39;
+}
+
+.sa-attendance-grid .av-progress-heading strong {
+    font-size:26px;
+    color:#164b39;
+}
+
+.sa-attendance-grid .av-recent h3 {
+    font-size:18px!important;
+    color:#20382a!important;
+}
+
+/* Filters and records */
+
+body:has(.sa-attendance-grid) .filters {
+    background:white!important;
+    border:1px solid #dce6df!important;
+    border-radius:12px!important;
+    padding:14px!important;
+    margin-bottom:22px!important;
+}
+
+body:has(.sa-attendance-grid) .box:has(.sa-attendance-grid) {
+    background:transparent!important;
+    border:0!important;
+    box-shadow:none!important;
+    padding:0!important;
+}
+
+body:has(.sa-attendance-grid) table th {
+    background:#edf3ee!important;
+    color:#164b39!important;
+    font-size:12px!important;
+}
+
+body:has(.sa-attendance-grid) table td {
+    padding:14px!important;
+    font-size:12px!important;
+}
+
+body:has(.sa-attendance-grid) footer {
+    display:none!important;
+}
+
+.sa-attendance-grid :is(button,input):focus-visible {
+    outline:2px solid #38815a;
+    outline-offset:3px;
+}
+
+@media(max-width:1050px) {
+    .sa-attendance-grid {
+        grid-template-columns:1fr!important;
+    }
+}
+
+@media(max-width:600px) {
+    .sa-attendance-grid .av-scanner-panel,
+    .sa-attendance-grid .av-recent {
+        padding:16px!important;
+    }
+}

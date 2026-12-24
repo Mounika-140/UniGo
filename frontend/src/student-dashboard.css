@@ -1,0 +1,1586 @@
+
+/* UNIGO CATEGORY 2 - STUDENT DASHBOARD */
+
+body:has(.c2-overview),
+body:has(.c2-student),
+body:has(.c2-profile) {
+    background: #f5f7f6;
+    color: #182520;
+}
+
+/* DASHBOARD STRUCTURE */
+
+body:has(.c2-overview) .layout,
+body:has(.c2-student) .layout,
+body:has(.c2-profile) .layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0,1fr);
+    min-height: calc(100vh - 76px);
+    max-width: 100%;
+    gap: 0;
+    padding: 0;
+    margin: 0;
+}
+
+body:has(.c2-overview) .layout main,
+body:has(.c2-student) .layout main,
+body:has(.c2-profile) .layout main {
+    width: 100%;
+    min-width: 0;
+    max-width: 1500px;
+    padding: 30px;
+    margin: 0 auto;
+}
+
+/* SIDEBAR */
+
+body:has(.c2-overview) aside,
+body:has(.c2-student) aside,
+body:has(.c2-profile) aside {
+    background: #123d30;
+    color: #ffffff;
+    padding: 24px 16px;
+    border: none;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    min-width: 0;
+}
+
+body:has(.c2-overview) aside b,
+body:has(.c2-student) aside b,
+body:has(.c2-profile) aside b {
+    color: white;
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+body:has(.c2-overview) aside small,
+body:has(.c2-student) aside small,
+body:has(.c2-profile) aside small {
+    color: #bad5c5;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+body:has(.c2-overview) aside a,
+body:has(.c2-student) aside a,
+body:has(.c2-profile) aside a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #e1eee6;
+    padding: 13px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 550;
+    text-decoration: none;
+}
+
+body:has(.c2-overview) aside a:hover,
+body:has(.c2-student) aside a:hover,
+body:has(.c2-profile) aside a:hover {
+    background: #ffffff15;
+}
+
+body:has(.c2-overview) aside a.active,
+body:has(.c2-student) aside a.active,
+body:has(.c2-profile) aside a.active {
+    background: #e0efe5;
+    color: #123d30;
+    font-weight: 700;
+}
+
+body:has(.c2-overview) aside button,
+body:has(.c2-student) aside button,
+body:has(.c2-profile) aside button {
+    background: transparent;
+    border: 1px solid #ffffff40;
+    color: white;
+    border-radius: 8px;
+    margin-top: 24px;
+}
+
+/* SIDEBAR ICONS */
+
+body:has(.c2-overview) aside a::before,
+body:has(.c2-student) aside a::before,
+body:has(.c2-profile) aside a::before {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    background: currentColor;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+}
+
+aside a[href$="/overview"]::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='3' y='3' width='7' height='7' rx='1'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1'/%3E%3C/svg%3E");
+}
+
+aside a[href$="/explore"]::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m16 8-3 5-5 3 3-5z'/%3E%3C/svg%3E");
+}
+
+aside a[href$="/registrations"]::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='5' y='3' width='14' height='18' rx='2'/%3E%3Cpath d='M8 8h8M8 12h8M8 16h5'/%3E%3C/svg%3E");
+}
+
+aside a[href$="/passes"]::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zM13 6v12'/%3E%3C/svg%3E");
+}
+
+aside a[href$="/certificates"]::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='9' r='6'/%3E%3Cpath d='m8 14-2 7 6-3 6 3-2-7'/%3E%3C/svg%3E");
+}
+
+aside a[href$="/profile"]::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21v-2a8 8 0 0 1 16 0v2'/%3E%3C/svg%3E");
+}
+
+/* PAGE TYPOGRAPHY */
+
+.c2-overview,
+.c2-student,
+.c2-profile {
+    min-width: 0;
+    width: 100%;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.c2-overview h1,
+.c2-student h1,
+.c2-profile h1 {
+    font-size: clamp(25px, 2.6vw, 34px);
+    color: #17251e;
+    letter-spacing: -1px;
+    line-height: 1.2;
+    margin: 0 0 22px;
+}
+
+.c2-overview h2,
+.c2-student h2,
+.c2-profile h2 {
+    font-size: 23px;
+    color: #17251e;
+    letter-spacing: -.5px;
+    margin: 24px 0 16px;
+}
+
+.c2-overview h3,
+.c2-student h3,
+.c2-profile h3 {
+    font-size: 19px;
+    color: #182520;
+    letter-spacing: -.3px;
+}
+
+.c2-overview p,
+.c2-student p,
+.c2-profile p {
+    color: #647169;
+    line-height: 1.65;
+    font-size: 14px;
+}
+
+/* OVERVIEW */
+
+.c2-overview .hero {
+    background: #e8f2eb;
+    border: 1px solid #d4e4d9;
+    border-radius: 15px;
+    padding: 30px;
+    color: #123d30;
+    overflow: hidden;
+    min-height: 190px;
+}
+
+.c2-overview .hero h1,
+.c2-overview .hero h2 {
+    color: #123d30;
+}
+
+.c2-overview .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(155px,1fr));
+    gap: 16px;
+    margin: 22px 0;
+}
+
+.c2-overview .metrics > * {
+    min-width: 0;
+    background: white;
+    border: 1px solid #dce5df;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 12px #12372d06;
+}
+
+.c2-overview .metrics strong {
+    font-size: 32px;
+    color: #064b35;
+    font-weight: 750;
+}
+
+.c2-overview .metrics small {
+    color: #647169;
+    font-size: 12px;
+}
+
+/* REGISTRATION CARDS */
+
+.c2-student .card,
+.c2-student .box,
+.c2-overview .card,
+.c2-overview .box {
+    min-width: 0;
+    background: white;
+    border: 1px solid #dce5df;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #12372d06;
+}
+
+.c2-student article:not(.c2-ticket article) {
+    background: white;
+    border: 1px solid #dce5df;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 14px;
+}
+
+.c2-student article h3 {
+    margin: 10px 0;
+}
+
+.c2-student article p {
+    margin: 6px 0;
+}
+
+.c2-student article h3 a {
+    color: #17251e;
+}
+
+.c2-student article h3 a:hover {
+    color: #064b35;
+}
+
+.c2-student .grid,
+.c2-overview .grid {
+    gap: 18px;
+}
+
+/* STATUS LABELS */
+
+.c2-student .status,
+.c2-overview .status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 11px;
+    border-radius: 6px;
+    background: #e8f2eb;
+    color: #245e43;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .3px;
+}
+
+.c2-student .status.rejected,
+.c2-student .status.REJECTED {
+    background: #fce9e8;
+    color: #a72c27;
+}
+
+.c2-student .status.pending,
+.c2-student .status.PENDING {
+    background: #fff2d8;
+    color: #8c6115;
+}
+
+/* BUTTONS */
+
+.c2-overview .btn,
+.c2-student .btn,
+.c2-profile .btn,
+.c2-profile button {
+    background: #064b35;
+    color: white;
+    border: 1px solid #064b35;
+    border-radius: 8px;
+    padding: 11px 16px;
+    font-size: 13px;
+    font-weight: 650;
+    min-height: 40px;
+}
+
+.c2-student .btn:hover,
+.c2-overview .btn:hover,
+.c2-profile button:hover {
+    background: #123d30;
+}
+
+/* DIGITAL QR PASSES */
+
+.c2-ticket {
+    min-width: 0;
+    width: 100%;
+}
+
+.c2-ticket > * {
+    background: white;
+    border: 1px solid #cdded2;
+    border-top: 5px solid #064b35;
+    border-radius: 14px;
+    padding: 24px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px #12372d0a;
+}
+
+.c2-ticket img,
+.c2-ticket canvas {
+    display: block;
+    width: min(100%, 180px);
+    height: auto;
+    object-fit: contain;
+    margin: 20px auto;
+    padding: 10px;
+    background: white;
+    border: 1px solid #dce5df;
+    border-radius: 8px;
+}
+
+.c2-ticket h2,
+.c2-ticket h3 {
+    color: #064b35;
+}
+
+.c2-ticket .btn {
+    justify-content: center;
+}
+
+/* CERTIFICATES */
+
+.c2-certificate {
+    min-width: 0;
+    margin: 14px 0;
+    padding: 16px;
+    background: #edf5ef;
+    border: 1px solid #d0e1d5;
+    border-left: 4px solid #287653;
+    border-radius: 9px;
+    overflow-wrap: anywhere;
+}
+
+.c2-certificate a {
+    font-weight: 650;
+    font-size: 13px;
+}
+
+.c2-certificate .btn {
+    margin: 5px;
+}
+
+/* PROFILE */
+
+.c2-profile form {
+    width: 100%;
+    max-width: 750px;
+    margin: 0;
+    padding: 30px;
+    background: white;
+    border: 1px solid #dce5df;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px #12372d08;
+    gap: 18px;
+}
+
+.c2-profile form::before {
+    content: "Personal Information";
+    display: block;
+    color: #123d30;
+    font-size: 21px;
+    font-weight: 700;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e2e8e4;
+}
+
+.c2-profile label {
+    color: #34493c;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.c2-profile input,
+.c2-profile select {
+    min-height: 45px;
+    width: 100%;
+    border: 1px solid #d5dfd8;
+    border-radius: 8px;
+    padding: 12px 14px;
+    background: #fbfcfb;
+    color: #182520;
+}
+
+.c2-profile input:focus,
+.c2-profile select:focus {
+    border-color: #287653;
+    outline: 2px solid #dceee2;
+}
+
+.c2-profile input[readonly],
+.c2-profile input:disabled {
+    background: #f0f3f1;
+    color: #647169;
+}
+
+/* TABLES */
+
+.c2-student table,
+.c2-overview table {
+    width: 100%;
+    font-size: 13px;
+    border-collapse: collapse;
+}
+
+.c2-student th,
+.c2-overview th {
+    background: #edf4ef;
+    color: #34493c;
+    font-weight: 650;
+}
+
+.c2-student td,
+.c2-student th,
+.c2-overview td,
+.c2-overview th {
+    padding: 14px;
+    border-bottom: 1px solid #e3e9e5;
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 1000px) {
+
+    body:has(.c2-overview) .layout,
+    body:has(.c2-student) .layout,
+    body:has(.c2-profile) .layout {
+        grid-template-columns: 205px minmax(0,1fr);
+    }
+
+    body:has(.c2-overview) .layout main,
+    body:has(.c2-student) .layout main,
+    body:has(.c2-profile) .layout main {
+        padding: 22px;
+    }
+
+    .c2-overview .metrics {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media (max-width: 720px) {
+
+    body:has(.c2-overview) .layout,
+    body:has(.c2-student) .layout,
+    body:has(.c2-profile) .layout {
+        display: block;
+    }
+
+    body:has(.c2-overview) aside,
+    body:has(.c2-student) aside,
+    body:has(.c2-profile) aside {
+        flex-direction: row;
+        align-items: center;
+        overflow-x: auto;
+        padding: 12px;
+        gap: 8px;
+    }
+
+    body:has(.c2-overview) aside > *,
+    body:has(.c2-student) aside > *,
+    body:has(.c2-profile) aside > * {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    body:has(.c2-overview) aside button,
+    body:has(.c2-student) aside button,
+    body:has(.c2-profile) aside button {
+        margin: 0;
+    }
+
+    body:has(.c2-overview) .layout main,
+    body:has(.c2-student) .layout main,
+    body:has(.c2-profile) .layout main {
+        padding: 22px 16px;
+    }
+
+    .c2-overview .hero {
+        padding: 22px;
+        min-height: 0;
+    }
+
+    .c2-overview .metrics {
+        gap: 10px;
+    }
+
+    .c2-overview .metrics > * {
+        padding: 16px;
+    }
+
+    .c2-overview .metrics strong {
+        font-size: 27px;
+    }
+
+    .c2-student .grid,
+    .c2-overview .grid {
+        grid-template-columns: minmax(0,1fr);
+    }
+
+    .c2-student article,
+    .c2-profile form {
+        padding: 18px;
+    }
+
+    .c2-ticket > * {
+        padding: 18px;
+    }
+
+    .c2-certificate {
+        padding: 12px;
+    }
+}
+
+/* END CATEGORY 2 */
+
+/* QR PASSES GRID */
+
+.c2-student :has(> .c2-ticket) {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+.c2-ticket {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+.c2-ticket > * {
+    flex: 1;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+.c2-ticket img,
+.c2-ticket canvas {
+    width: min(100%,160px);
+    height: auto;
+    margin: 18px auto;
+}
+
+.c2-ticket h3 {
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 1100px) {
+    .c2-student :has(> .c2-ticket) {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .c2-student :has(> .c2-ticket) {
+        grid-template-columns: minmax(0,1fr);
+        gap: 16px;
+    }
+}
+
+
+
+/* COMPACT DIGITAL PASS GRID */
+
+.c2-student:has(.unigo-pass-grid) {
+    display: block !important;
+}
+
+.unigo-pass-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+    gap: 20px;
+    align-items: stretch;
+    width: 100%;
+    margin-top: 24px;
+}
+
+.unigo-pass-grid .c2-ticket {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0;
+    margin: 0 !important;
+}
+
+.unigo-pass-grid .ticket {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0;
+    height: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 14px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.unigo-pass-grid .ticket > * {
+    padding: 18px !important;
+}
+
+.unigo-pass-grid .ticket h2 {
+    font-size: 21px !important;
+    margin: 10px 0 !important;
+}
+
+.unigo-pass-grid .ticket h3 {
+    font-size: 18px !important;
+}
+
+.unigo-pass-grid .ticket p {
+    font-size: 13px !important;
+    margin: 8px 0 !important;
+}
+
+.unigo-pass-grid .ticket img,
+.unigo-pass-grid .ticket canvas {
+    width: min(100%,155px) !important;
+    height: auto !important;
+    margin: 12px auto !important;
+}
+
+.c2-student:has(.unigo-pass-grid) .filters {
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+}
+
+.c2-student:has(.unigo-pass-grid) .filters > :first-child {
+    flex: 1;
+    min-width: 0;
+}
+
+.c2-student:has(.unigo-pass-grid) .filters button {
+    width: auto !important;
+    flex: 0 0 auto !important;
+    padding: 12px 24px;
+}
+
+@media (max-width: 1200px) {
+    .unigo-pass-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    }
+}
+
+@media (max-width: 720px) {
+    .unigo-pass-grid {
+        grid-template-columns: minmax(0,1fr) !important;
+    }
+}
+
+/* END COMPACT DIGITAL PASS GRID */
+
+
+/* UNIGO COMPACT PROFILE V2 */
+
+.c2-profile {
+    width: 100%;
+    max-width: 850px !important;
+    margin: 0 auto !important;
+}
+
+.unigo-profile {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.unigo-profile .up-subtitle {
+    margin: -12px 0 0;
+    color: #647169;
+    font-size: 14px;
+}
+
+.up-account {
+    background: white;
+    border: 1px solid #dce5df;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px #12372d08;
+}
+
+.up-banner {
+    height: 90px;
+    padding: 22px 28px;
+    background:
+        radial-gradient(circle at 90% 20%, #34765b, transparent 45%),
+        linear-gradient(115deg,#12372d,#064b35);
+    color: #d7eadf;
+}
+
+.up-banner span {
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 2px;
+}
+
+.up-account-body {
+    padding: 0 26px 24px;
+}
+
+.up-identity {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.up-avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 86px;
+    height: 86px;
+    border: 5px solid white;
+    border-radius: 50%;
+    margin-top: -24px;
+    background: #dceee2;
+    color: #064b35;
+    font-size: 30px;
+    font-weight: 750;
+    box-shadow: 0 3px 12px #12372d12;
+}
+
+.up-identity-text {
+    padding-top: 15px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.c2-profile .up-identity h2 {
+    margin: 0 0 4px;
+    font-size: 24px;
+}
+
+.c2-profile .up-identity p {
+    margin: 0 0 7px;
+    font-size: 13px;
+}
+
+.up-status {
+    display: inline-flex;
+    background: #edf1ef;
+    color: #53665a;
+    padding: 4px 9px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+
+.up-status.approved {
+    background: #e1f1e6;
+    color: #21613e;
+}
+
+.up-status.pending {
+    background: #fff2d8;
+    color: #946819;
+}
+
+.up-status.rejected {
+    background: #fce9e8;
+    color: #a72c27;
+}
+
+.up-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(120px,1fr));
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid #e5ebe7;
+}
+
+.up-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: #f0f6f2;
+    border: 1px solid #e3ede6;
+    border-radius: 10px;
+    padding: 16px 10px;
+    color: #064b35;
+}
+
+.up-stat strong {
+    font-size: 27px;
+    line-height: 1.1;
+}
+
+.up-stat span {
+    color: #647169;
+    font-size: 12px;
+}
+
+.c2-profile form.up-form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: none !important;
+    box-sizing: border-box;
+    margin: 0 !important;
+    padding: 26px;
+    gap: 22px;
+    border-radius: 16px;
+}
+
+.c2-profile form.up-form::before {
+    content: none !important;
+    display: none !important;
+}
+
+.up-form-heading {
+    border-bottom: 1px solid #e3e9e5;
+    padding-bottom: 16px;
+}
+
+.c2-profile .up-form-heading h2 {
+    margin: 0 0 6px;
+    font-size: 21px;
+}
+
+.c2-profile .up-form-heading p {
+    margin: 0;
+    font-size: 13px;
+}
+
+.up-fields {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px;
+}
+
+.up-fields label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.c2-profile .up-fields input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+.up-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 18px;
+    border-top: 1px solid #e3e9e5;
+}
+
+.up-actions small {
+    color: #647169;
+    font-size: 12px;
+}
+
+.c2-profile .up-actions button {
+    width: auto !important;
+    min-width: 145px;
+    padding: 12px 22px;
+    flex: 0 0 auto;
+}
+
+@media (max-width: 720px) {
+    .up-banner {
+        height: 75px;
+    }
+
+    .up-account-body {
+        padding: 0 16px 18px;
+    }
+
+    .up-avatar {
+        width: 70px;
+        height: 70px;
+        font-size: 24px;
+    }
+
+    .up-stats {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .up-fields {
+        grid-template-columns: minmax(0,1fr);
+    }
+
+    .c2-profile form.up-form {
+        padding: 18px;
+    }
+
+    .up-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .c2-profile .up-actions button {
+        width: 100% !important;
+    }
+}
+
+/* END UNIGO COMPACT PROFILE V2 */
+
+
+/* PROFILE TWO COLUMN LAYOUT */
+
+.c2-profile {
+    max-width: 1200px !important;
+    width: 100%;
+    margin: 0 auto !important;
+}
+
+.unigo-profile {
+    display: grid !important;
+    grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.5fr);
+    align-items: start;
+    gap: 24px;
+}
+
+.unigo-profile .up-subtitle {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.up-account,
+.c2-profile form.up-form {
+    min-width: 0;
+    width: 100%;
+}
+
+.up-banner {
+    height: 100px;
+}
+
+.up-identity {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+}
+
+.up-avatar {
+    width: 92px;
+    height: 92px;
+    margin-top: -46px;
+}
+
+.up-identity-text {
+    padding-top: 0;
+}
+
+.up-stats {
+    grid-template-columns: minmax(0,1fr);
+    gap: 10px;
+}
+
+.up-stat {
+    display: grid;
+    grid-template-columns: 26px 1fr auto;
+    text-align: left;
+    padding: 14px;
+    gap: 10px;
+}
+
+.up-stat strong {
+    grid-column: 3;
+    grid-row: 1;
+    font-size: 22px;
+}
+
+.up-stat span {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 13px;
+}
+
+.up-fields {
+    grid-template-columns: minmax(0,1fr);
+    gap: 16px;
+}
+
+.c2-profile form.up-form {
+    padding: 28px;
+}
+
+.up-actions {
+    flex-wrap: wrap;
+}
+
+@media (max-width: 1000px) {
+    .unigo-profile {
+        grid-template-columns: minmax(0,1fr);
+    }
+
+    .up-stats {
+        grid-template-columns: repeat(auto-fit,minmax(100px,1fr));
+    }
+
+    .up-stat {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .up-fields {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .up-fields {
+        grid-template-columns: minmax(0,1fr);
+    }
+
+    .c2-profile form.up-form {
+        padding: 18px;
+    }
+}
+
+/* END PROFILE TWO COLUMN LAYOUT */
+
+
+/* UNIGO REGISTRATIONS AND CERTIFICATES */
+
+.ur-page {
+    width: 100%;
+    max-width: 1320px;
+    min-width: 0;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    color: #182520;
+}
+
+.ur-page * {
+    box-sizing: border-box;
+}
+
+.ur-subtitle {
+    margin: -8px 0 2px !important;
+    color: #68766e;
+    font-size: 14px;
+}
+
+.ur-stats {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 15px;
+}
+
+.ur-stat {
+    background: #fff;
+    border: 1px solid #dce5df;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ur-stat span {
+    font-size: 12px;
+    color: #68766e;
+    font-weight: 600;
+}
+
+.ur-stat strong {
+    font-size: 30px;
+    line-height: 1.1;
+    color: #064b35;
+}
+
+.ur-stat.pending strong {
+    color: #a47824;
+}
+
+.ur-stat.rejected strong {
+    color: #b6443e;
+}
+
+.ur-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid #dce5df;
+    background: white;
+    border-radius: 12px;
+}
+
+.ur-search {
+    flex: 1;
+    min-width: 0;
+}
+
+.ur-toolbar input {
+    width: 100% !important;
+    min-width: 0;
+}
+
+.ur-toolbar select {
+    width: 190px !important;
+    flex: 0 0 190px;
+}
+
+.ur-toolbar button {
+    width: auto !important;
+    flex: 0 0 auto !important;
+    min-width: 100px;
+    padding: 12px 20px;
+}
+
+.ur-results {
+    font-size: 12px;
+    color: #68766e;
+    margin-bottom: -8px;
+}
+
+.ur-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+.ur-card {
+    background: #fff;
+    border: 1px solid #dce5df;
+    border-radius: 14px;
+    overflow: hidden;
+    min-width: 0;
+    margin: 0 !important;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 3px 12px #12372d06;
+    transition: box-shadow .2s, border-color .2s;
+}
+
+.ur-card:hover {
+    border-color: #a8c4b2;
+    box-shadow: 0 6px 18px #12372d0c;
+}
+
+.ur-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 12px;
+    padding: 22px;
+    min-width: 0;
+}
+
+.ur-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.ur-category {
+    color: #52665b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.ur-badge {
+    display: inline-flex;
+    align-self: flex-start;
+    width: fit-content;
+    border-radius: 5px;
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.ur-badge.confirmed {
+    background: #e3f2e8;
+    color: #22633e;
+}
+
+.ur-badge.pending {
+    background: #fff3dc;
+    color: #95671a;
+}
+
+.ur-badge.rejected {
+    background: #fce9e7;
+    color: #a63730;
+}
+
+.ur-page .ur-card h3 {
+    margin: 2px 0 4px !important;
+    font-size: 22px;
+    line-height: 1.3;
+    color: #182520;
+}
+
+.ur-card h3 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.ur-detail {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    color: #647169;
+}
+
+.ur-detail svg {
+    width: 17px;
+    height: 17px;
+    color: #216047;
+    flex-shrink: 0;
+}
+
+.ur-record-info {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 16px;
+    padding: 16px;
+    background: #f4f7f5;
+    border-radius: 8px;
+    margin-top: 4px;
+}
+
+.ur-record-info div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.ur-record-info small,
+.ur-verification small {
+    font-size: 9px;
+    letter-spacing: .6px;
+    font-weight: 650;
+    color: #748078;
+}
+
+.ur-record-info b {
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.ur-reference {
+    font-size: 11px !important;
+    color: #68766e;
+    margin: 0 !important;
+    overflow-wrap: anywhere;
+}
+
+.ur-card-actions {
+    display: flex;
+    gap: 10px;
+    padding-top: 15px;
+    border-top: 1px solid #e4ebe6;
+    margin-top: auto;
+    flex-wrap: wrap;
+}
+
+.ur-page .ur-primary,
+.ur-page .ur-outline {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 10px 14px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 650;
+    text-align: center;
+    text-decoration: none !important;
+    flex: 1;
+}
+
+.ur-page .ur-primary {
+    background: #064b35;
+    border: 1px solid #064b35;
+    color: white !important;
+}
+
+.ur-page .ur-outline {
+    background: white;
+    border: 1px solid #a9c1b2;
+    color: #064b35 !important;
+}
+
+.ur-primary svg {
+    width: 15px;
+    height: 15px;
+}
+
+.ur-achievement {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 26px;
+    border-radius: 14px;
+    background: #e5f0e8;
+    border: 1px solid #d5e5da;
+}
+
+.ur-achievement-icon {
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #d0e4d7;
+    color: #064b35;
+    border-radius: 50%;
+}
+
+.ur-achievement-icon svg {
+    width: 38px;
+    height: 38px;
+}
+
+.ur-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #42705a;
+}
+
+.ur-page .ur-achievement h2 {
+    font-size: 25px;
+    color: #064b35;
+    margin: 6px 0 !important;
+}
+
+.ur-achievement p {
+    margin: 0 !important;
+    font-size: 13px;
+    color: #526e5d;
+}
+
+.ur-cert-grid {
+    grid-template-columns: repeat(auto-fill,minmax(min(100%,360px),1fr));
+}
+
+.ur-cert-preview {
+    padding: 22px;
+    background: #e9f0eb;
+}
+
+.ur-paper {
+    background: #fffdf7;
+    border: 3px double #b8a575;
+    outline: 1px solid #d8cbaa;
+    outline-offset: 4px;
+    min-height: 220px;
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 7px;
+    overflow-wrap: anywhere;
+}
+
+.ur-paper-brand {
+    color: #064b35;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.ur-paper svg {
+    width: 30px;
+    height: 30px;
+    color: #a48b50;
+}
+
+.ur-paper > span {
+    font-size: 9px;
+    letter-spacing: 1.3px;
+    font-weight: 650;
+}
+
+.ur-page .ur-paper h3 {
+    font-family: Georgia,serif;
+    font-style: italic;
+    font-size: 24px;
+    color: #064b35;
+    margin: 3px 0 !important;
+}
+
+.ur-paper small {
+    font-size: 10px;
+    color: #756e5d;
+}
+
+.ur-paper b {
+    font-size: 13px;
+    color: #182520;
+}
+
+.ur-paper-line {
+    width: 65%;
+    height: 1px;
+    background: #d8cbaa;
+    margin-top: 6px;
+}
+
+.ur-paper .ur-preview-label {
+    font-size: 8px;
+    color: #84795e;
+}
+
+.ur-verification {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: #f4f7f5;
+    border-radius: 7px;
+    padding: 12px;
+    margin: 3px 0;
+}
+
+.ur-verification span {
+    font-family: monospace;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+    color: #456253;
+}
+
+.ur-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 55px 20px;
+    gap: 12px;
+    border: 1px dashed #c6d6cb;
+    background: white;
+    border-radius: 14px;
+}
+
+.ur-empty > svg {
+    width: 38px;
+    height: 38px;
+    color: #42705a;
+}
+
+.ur-empty h3,
+.ur-empty p {
+    margin: 0 !important;
+}
+
+.ur-empty p {
+    color: #68766e;
+    font-size: 13px;
+}
+
+@media (max-width: 1100px) {
+    .ur-stats {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media (max-width: 850px) {
+    .ur-grid {
+        grid-template-columns: minmax(0,1fr);
+    }
+
+    .ur-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .ur-search {
+        flex: 1 0 100%;
+    }
+
+    .ur-toolbar select {
+        flex: 1;
+        width: auto !important;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 520px) {
+    .ur-card-body {
+        padding: 16px;
+    }
+
+    .ur-stat {
+        padding: 14px;
+    }
+
+    .ur-stat strong {
+        font-size: 25px;
+    }
+
+    .ur-achievement {
+        padding: 18px;
+        gap: 14px;
+    }
+
+    .ur-achievement-icon {
+        width: 50px;
+        height: 50px;
+    }
+
+    .ur-achievement-icon svg {
+        width: 26px;
+        height: 26px;
+    }
+
+    .ur-page .ur-achievement h2 {
+        font-size: 20px;
+    }
+
+    .ur-card-actions {
+        flex-direction: column;
+    }
+
+    .ur-cert-preview {
+        padding: 16px;
+    }
+}
+
+/* END UNIGO REGISTRATIONS AND CERTIFICATES */

@@ -1,0 +1,581 @@
+
+/* UNIGO SUPER ADMIN - COLLEGE DIRECTORY */
+
+.sc-directory {
+    --sc-green:#164b39;
+    --sc-muted:#6d7e73;
+    --sc-border:#dce6df;
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+    min-width:0;
+}
+
+.sc-directory * {
+    box-sizing:border-box;
+}
+
+/* Introduction */
+
+.sc-intro {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding:25px 30px;
+    background:linear-gradient(110deg,#103e30,#28644b);
+    border-radius:14px;
+    color:white;
+}
+
+.sc-eyebrow {
+    font-size:10px;
+    letter-spacing:1.8px;
+    color:#c2ddc9;
+    font-weight:700;
+}
+
+.sc-intro h2 {
+    color:white!important;
+    font-size:28px!important;
+    letter-spacing:-.6px;
+    margin:9px 0!important;
+}
+
+.sc-intro p {
+    color:#dcece1!important;
+    font-size:13px;
+    margin:0!important;
+    line-height:1.6;
+}
+
+.sc-intro-icon {
+    display:grid;
+    place-items:center;
+    width:80px;
+    height:80px;
+    background:#ffffff13;
+    border:1px solid #ffffff25;
+    border-radius:20px;
+    flex-shrink:0;
+}
+
+.sc-intro-icon svg {
+    width:42px;
+    height:42px;
+}
+
+/* Statistics */
+
+.sc-stats {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:16px;
+}
+
+.sc-stat {
+    display:flex;
+    align-items:center;
+    gap:16px;
+    background:white;
+    border:1px solid var(--sc-border);
+    border-radius:12px;
+    padding:20px;
+}
+
+.sc-stat-icon {
+    display:grid;
+    place-items:center;
+    width:48px;
+    height:48px;
+    border-radius:12px;
+    background:#e6f0e8;
+    color:var(--sc-green);
+    flex-shrink:0;
+}
+
+.sc-stat strong {
+    display:block;
+    font-size:29px;
+    line-height:1.2;
+    color:var(--sc-green);
+}
+
+.sc-stat span {
+    display:block;
+    font-size:12px;
+    color:var(--sc-muted);
+    margin-top:6px;
+}
+
+/* Search and filters */
+
+.sc-toolbar {
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    align-items:end;
+    gap:16px;
+    padding:16px;
+    background:white;
+    border:1px solid var(--sc-border);
+    border-radius:12px;
+}
+
+.sc-toolbar label {
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    min-width:0;
+    font-size:12px;
+    font-weight:600;
+    color:#304c3b;
+}
+
+.sc-search-field {
+    position:relative;
+}
+
+.sc-search-field svg {
+    position:absolute;
+    top:50%;
+    left:13px;
+    transform:translateY(-50%);
+    width:17px;
+    height:17px;
+    color:#7b8f80;
+    pointer-events:none;
+}
+
+.sc-toolbar input,
+.sc-toolbar select {
+    width:100%;
+    min-height:43px;
+    margin:0!important;
+    background:white;
+    border:1px solid #dce6df!important;
+    border-radius:8px!important;
+    font-size:13px!important;
+}
+
+.sc-search-field input {
+    padding-left:39px!important;
+}
+
+.sc-list-heading {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+}
+
+.sc-list-heading h3 {
+    margin:0!important;
+    font-size:19px!important;
+    color:#20382a;
+}
+
+.sc-list-heading span {
+    color:var(--sc-muted);
+    font-size:12px;
+}
+
+/* College cards */
+
+.sc-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:20px;
+    align-items:start;
+}
+
+.sc-card {
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    background:white!important;
+    border:1px solid var(--sc-border)!important;
+    border-radius:14px!important;
+    padding:24px!important;
+    margin:0!important;
+    min-width:0;
+    box-shadow:0 2px 8px #103e3005;
+    transition:border-color .2s,box-shadow .2s;
+}
+
+.sc-card:hover {
+    border-color:#9dbba7!important;
+    box-shadow:0 6px 20px #103e300c;
+}
+
+.sc-card-top {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.sc-school-icon {
+    display:grid;
+    place-items:center;
+    width:54px;
+    height:54px;
+    background:#e6f0e8;
+    color:var(--sc-green);
+    border-radius:12px;
+}
+
+.sc-school-icon svg {
+    width:29px;
+    height:29px;
+}
+
+.sc-approved {
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    padding:6px 10px;
+    border-radius:6px;
+    background:#e9f3eb;
+    color:#28684c;
+    font-size:11px;
+    font-weight:600;
+}
+
+.sc-approved svg {
+    width:14px;
+    height:14px;
+}
+
+.sc-card h3 {
+    font-size:20px!important;
+    color:#20382a!important;
+    line-height:1.4;
+    margin:0!important;
+    min-height:56px;
+    overflow-wrap:anywhere;
+}
+
+/* Administrator */
+
+.sc-admin {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding-top:17px;
+    border-top:1px solid #e7eee9;
+}
+
+.sc-avatar {
+    width:43px;
+    height:43px;
+    display:grid;
+    place-items:center;
+    background:#e7efe8;
+    color:var(--sc-green);
+    border-radius:50%;
+    font-size:13px;
+    font-weight:700;
+    flex-shrink:0;
+}
+
+.sc-admin-info {
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    min-width:0;
+}
+
+.sc-admin-info small {
+    font-size:10px;
+    color:var(--sc-muted);
+}
+
+.sc-admin-info strong {
+    font-size:14px;
+    color:#20382a;
+}
+
+.sc-admin-info span {
+    font-size:12px;
+    color:var(--sc-muted);
+    overflow-wrap:anywhere;
+}
+
+/* Event statistics */
+
+.sc-event-count {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:#f2f6f3;
+    border:1px solid #e6eee8;
+    border-radius:9px;
+    padding:14px;
+    color:var(--sc-green);
+}
+
+.sc-event-count svg {
+    width:19px;
+    height:19px;
+}
+
+.sc-event-count span {
+    font-size:13px;
+}
+
+.sc-event-count strong {
+    margin-left:auto;
+    font-size:23px;
+}
+
+/* Expandable actions */
+
+.sc-card-actions {
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+}
+
+.sc-details {
+    border:1px solid var(--sc-border)!important;
+    border-radius:8px!important;
+    padding:0!important;
+    margin:0!important;
+    overflow:hidden;
+}
+
+.sc-details summary {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    padding:12px 14px;
+    color:var(--sc-green);
+    font-size:12px;
+    font-weight:600;
+    cursor:pointer;
+    list-style:none;
+}
+
+.sc-details summary::-webkit-details-marker {
+    display:none;
+}
+
+.sc-details summary:hover {
+    background:#f1f6f2;
+}
+
+.sc-details summary svg {
+    width:17px;
+    height:17px;
+}
+
+.sc-details summary svg:last-child {
+    margin-left:auto;
+    transition:transform .2s;
+}
+
+.sc-details[open] summary svg:last-child {
+    transform:rotate(180deg);
+}
+
+.sc-details[open] summary {
+    background:#edf4ee;
+    border-bottom:1px solid var(--sc-border);
+}
+
+.sc-event-list {
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    padding:12px;
+}
+
+.sc-event-link {
+    display:flex!important;
+    align-items:center;
+    gap:9px;
+    color:var(--sc-green)!important;
+    text-decoration:none!important;
+    font-size:12px;
+    padding:10px;
+    border-radius:6px;
+    background:#f5f8f5;
+}
+
+.sc-event-link:hover {
+    background:#e5efe7;
+}
+
+.sc-event-link svg {
+    width:15px;
+    height:15px;
+    flex-shrink:0;
+}
+
+.sc-event-link svg:last-child {
+    margin-left:auto;
+}
+
+.sc-event-list p {
+    font-size:12px;
+    color:var(--sc-muted);
+    margin:4px!important;
+}
+
+.sc-edit form {
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    border:0!important;
+    padding:15px!important;
+    margin:0!important;
+    box-shadow:none!important;
+    background:white!important;
+}
+
+.sc-edit label {
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+    font-size:12px;
+    font-weight:600;
+}
+
+.sc-edit input {
+    width:100%;
+    min-height:42px;
+    border:1px solid var(--sc-border)!important;
+    border-radius:7px!important;
+}
+
+.sc-edit form p {
+    font-size:11px;
+    color:var(--sc-muted);
+    line-height:1.6;
+    margin:0!important;
+}
+
+.sc-edit button,
+.sc-empty button {
+    background:var(--sc-green)!important;
+    color:white!important;
+    border-radius:7px!important;
+    min-height:40px;
+    font-size:12px!important;
+}
+
+/* Empty state */
+
+.sc-empty {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+    padding:50px 20px;
+    background:white;
+    border:1px solid var(--sc-border);
+    border-radius:12px;
+    text-align:center;
+}
+
+.sc-empty > svg {
+    width:40px;
+    height:40px;
+    color:#7c9c87;
+}
+
+.sc-empty h3,
+.sc-empty p {
+    margin:0!important;
+}
+
+.sc-empty p {
+    color:var(--sc-muted);
+    font-size:13px;
+}
+
+/* Accessibility */
+
+.sc-directory :is(a,button,input,select,summary):focus-visible {
+    outline:2px solid #38815a;
+    outline-offset:3px;
+}
+
+/* Hide public footer on Colleges only */
+
+body:has(.sc-directory) footer {
+    display:none!important;
+}
+
+/* Responsive */
+
+@media(max-width:1100px) {
+    .sc-stat {
+        padding:15px;
+        gap:10px;
+    }
+
+    .sc-stat-icon {
+        width:38px;
+        height:38px;
+    }
+
+    .sc-card {
+        padding:18px!important;
+    }
+}
+
+@media(max-width:850px) {
+    .sc-toolbar {
+        grid-template-columns:1fr 1fr;
+    }
+
+    .sc-search {
+        grid-column:1/-1;
+    }
+
+    .sc-grid {
+        grid-template-columns:1fr;
+    }
+
+    .sc-card h3 {
+        min-height:0;
+    }
+}
+
+@media(max-width:600px) {
+    .sc-stats {
+        grid-template-columns:1fr;
+        gap:9px;
+    }
+
+    .sc-stat {
+        padding:13px;
+    }
+
+    .sc-stat strong {
+        font-size:24px;
+    }
+
+    .sc-intro {
+        padding:20px;
+    }
+
+    .sc-intro h2 {
+        font-size:23px!important;
+    }
+
+    .sc-intro-icon {
+        display:none;
+    }
+
+    .sc-toolbar {
+        grid-template-columns:1fr;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .sc-card,
+    .sc-details summary svg {
+        transition:none;
+    }
+}

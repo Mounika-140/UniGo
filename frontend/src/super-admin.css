@@ -1,0 +1,531 @@
+
+/* UNIGO SUPER ADMIN CONTROL CENTER */
+
+:is(.unigo-super-admin,[data-super-admin="true"]) {
+    --sa-green:#164b39;
+    --sa-dark:#103e30;
+    --sa-muted:#718177;
+    --sa-border:#dce6df;
+    background:#f4f7f5!important;
+    min-height:calc(100dvh - 76px);
+}
+
+:is(.unigo-super-admin,[data-super-admin="true"]) main {
+    min-width:0;
+    padding:28px 32px!important;
+}
+
+:is(.unigo-super-admin,[data-super-admin="true"]) main > h1 {
+    font-size:30px!important;
+    color:#18352a;
+    letter-spacing:-1px;
+    margin:0 0 20px!important;
+}
+
+/* Forest green sidebar */
+
+:is(.unigo-super-admin,[data-super-admin="true"]) aside {
+    background:#103e30!important;
+    color:white!important;
+    border:0!important;
+    padding:26px 16px!important;
+    gap:7px!important;
+}
+
+:is(.unigo-super-admin,[data-super-admin="true"]) aside > b {
+    color:white!important;
+    font-size:17px!important;
+    padding:4px 12px;
+}
+
+:is(.unigo-super-admin,[data-super-admin="true"]) aside > small {
+    color:#b3d3bf!important;
+    letter-spacing:1.2px;
+    font-size:10px!important;
+    padding:0 12px 22px;
+}
+
+:is(.unigo-super-admin,[data-super-admin="true"]) aside a {
+    display:flex!important;
+    align-items:center;
+    gap:12px;
+    color:#e1eee5!important;
+    padding:13px 14px!important;
+    border-radius:8px!important;
+    font-size:13px!important;
+    font-weight:550;
+    text-decoration:none;
+    transition:background .18s,color .18s;
+}
+
+:is(.unigo-super-admin,[data-super-admin="true"]) aside a:hover {
+    background:#ffffff12!important;
+}
+
+:is(.unigo-super-admin,[data-super-admin="true"]) aside a.active,
+:is(.unigo-super-admin,[data-super-admin="true"]) aside a[aria-current="page"] {
+    background:#deece2!important;
+    color:#103e30!important;
+    font-weight:700;
+}
+
+.sa-nav-icon {
+    display:inline-flex;
+    flex-shrink:0;
+}
+
+:is(.unigo-super-admin,[data-super-admin="true"]) aside button {
+    background:transparent!important;
+    border:1px solid #ffffff30!important;
+    color:white!important;
+    border-radius:8px!important;
+    margin-top:20px!important;
+}
+
+:is(.unigo-super-admin,[data-super-admin="true"]) aside button:hover {
+    background:#ffffff15!important;
+}
+
+/* Photographic hero */
+
+.sa-overview {
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    margin-bottom:20px;
+}
+
+.sa-hero {
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    border-radius:16px;
+    min-height:260px;
+    display:flex;
+    align-items:center;
+    background-color:#103e30;
+    background-image:
+        linear-gradient(90deg,
+            #103e30 0%,
+            #103e30 24%,
+            rgba(16,62,48,.97) 38%,
+            rgba(16,62,48,.72) 58%,
+            rgba(16,62,48,.10) 100%),
+        url("/images/campus.jpg");
+    background-size:cover;
+    background-position:center,center 48%;
+    padding:34px 38px;
+    box-shadow:0 5px 18px #103e3012;
+}
+
+.sa-hero-content {
+    max-width:590px;
+    position:relative;
+    z-index:1;
+}
+
+.sa-eyebrow {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    color:#bcd8c4;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:1.8px;
+    margin-bottom:16px;
+}
+
+.sa-live-dot {
+    display:inline-block;
+    width:7px;
+    height:7px;
+    background:#b9df9e;
+    border-radius:50%;
+    box-shadow:0 0 0 4px #b9df9e20;
+}
+
+.sa-hero h2 {
+    color:#fff!important;
+    font-size:clamp(26px,3vw,38px)!important;
+    letter-spacing:-1.2px;
+    line-height:1.2;
+    margin:0 0 12px!important;
+}
+
+.sa-hero p {
+    color:#e0eee4!important;
+    font-size:14px;
+    line-height:1.8;
+    max-width:420px;
+    margin:0 0 24px!important;
+}
+
+.sa-hero-actions {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+.sa-hero-actions a {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    min-height:42px;
+    padding:11px 18px;
+    border-radius:8px;
+    font-size:12px;
+    font-weight:650;
+    text-decoration:none!important;
+    transition:transform .2s,background .2s;
+}
+
+.sa-primary {
+    background:#fff;
+    color:#164b39!important;
+    border:1px solid #fff;
+}
+
+.sa-secondary {
+    background:#ffffff12;
+    border:1px solid #ffffff65;
+    color:#fff!important;
+}
+
+.sa-hero-actions a:hover {
+    transform:translateY(-2px);
+}
+
+.sa-primary:hover {
+    background:#e2eee4;
+}
+
+.sa-secondary:hover {
+    background:#ffffff25;
+}
+
+/* Quick actions */
+
+.sa-section-heading {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+}
+
+.sa-section-heading h2 {
+    font-size:20px!important;
+    color:#20382a;
+    margin:0 0 5px!important;
+    letter-spacing:-.4px;
+}
+
+.sa-section-heading p {
+    font-size:12px;
+    color:#718177;
+    margin:0!important;
+}
+
+.sa-live-label {
+    font-size:11px;
+    color:#52745d;
+}
+
+.sa-quick-grid {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:12px;
+}
+
+.sa-quick-card {
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    min-width:0;
+    padding:17px;
+    background:white;
+    border:1px solid #dce6df;
+    border-radius:12px;
+    color:#20382a!important;
+    text-decoration:none!important;
+    transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+
+.sa-quick-card:hover {
+    transform:translateY(-3px);
+    border-color:#83aa90;
+    box-shadow:0 6px 20px #103e3010;
+}
+
+.sa-action-icon {
+    width:40px;
+    height:40px;
+    display:grid;
+    place-items:center;
+    background:#e7f0e9;
+    color:#164b39;
+    border-radius:10px;
+}
+
+.sa-action-text {
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+}
+
+.sa-action-text strong {
+    font-size:13px;
+    font-weight:700;
+}
+
+.sa-action-text small {
+    font-size:11px;
+    color:#718177;
+    line-height:1.5;
+}
+
+.sa-arrow {
+    position:absolute;
+    right:16px;
+    top:16px;
+    font-size:17px;
+    color:#739280;
+}
+
+.sa-performance-heading {
+    margin-top:6px;
+}
+
+/* Compact analytics filters */
+
+:is(.unigo-super-admin,[data-super-admin="true"]) .filters,
+:is(.unigo-super-admin,[data-super-admin="true"]) .ua-date-filters,
+:is(.unigo-super-admin,[data-super-admin="true"]) .av-date-filters {
+    background:white!important;
+    border:1px solid #dce6df!important;
+    border-radius:10px!important;
+    padding:12px!important;
+    gap:12px!important;
+}
+
+:is(.unigo-super-admin,[data-super-admin="true"]) .ua-date-filters,
+:is(.unigo-super-admin,[data-super-admin="true"]) .av-date-filters {
+    display:flex!important;
+    align-items:flex-end!important;
+    flex-wrap:wrap;
+}
+
+:is(.unigo-super-admin,[data-super-admin="true"]) .ua-date-filters label,
+:is(.unigo-super-admin,[data-super-admin="true"]) .av-date-filters label {
+    flex:1;
+    min-width:140px;
+}
+
+:is(.unigo-super-admin,[data-super-admin="true"]) .filters input,
+:is(.unigo-super-admin,[data-super-admin="true"]) .filters select {
+    min-height:42px!important;
+    font-size:13px!important;
+    border-radius:8px!important;
+}
+
+/* Platform statistics */
+
+:is(.unigo-super-admin,[data-super-admin="true"]) .metrics {
+    display:grid!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    gap:12px!important;
+}
+
+:is(.unigo-super-admin,[data-super-admin="true"]) .metrics > div {
+    position:relative;
+    background:white!important;
+    border:1px solid #dce6df!important;
+    border-radius:11px!important;
+    min-height:90px!important;
+    padding:16px!important;
+    font-size:12px!important;
+    gap:6px!important;
+    box-shadow:none!important;
+    transition:border-color .2s,box-shadow .2s;
+}
+
+:is(.unigo-super-admin,[data-super-admin="true"]) .metrics > div:hover {
+    border-color:#9ab8a3!important;
+    box-shadow:0 4px 14px #103e300b!important;
+}
+
+:is(.unigo-super-admin,[data-super-admin="true"]) .metrics strong {
+    color:#164b39;
+    font-size:28px!important;
+    line-height:1.2;
+    letter-spacing:-.7px;
+}
+
+:is(.unigo-super-admin,[data-super-admin="true"]) .metrics > div::after {
+    display:none!important;
+}
+
+/* Clickable metric links */
+
+.sa-metric-link {
+    color:inherit!important;
+    text-decoration:none!important;
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+    width:100%;
+    height:100%;
+}
+
+.sa-metric-link::after {
+    content:"\2197";
+    position:absolute;
+    top:13px;
+    right:13px;
+    color:#789787;
+    font-size:15px;
+}
+
+/* Analytics charts */
+
+:is(.unigo-super-admin,[data-super-admin="true"]) .charts {
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:16px!important;
+}
+
+:is(.unigo-super-admin,[data-super-admin="true"]) .charts > * {
+    min-width:0;
+    background:white!important;
+    border:1px solid #dce6df!important;
+    border-radius:12px!important;
+    padding:20px!important;
+    box-shadow:none!important;
+}
+
+:is(.unigo-super-admin,[data-super-admin="true"]) .charts > :first-child {
+    grid-column:1/-1;
+}
+
+:is(.unigo-super-admin,[data-super-admin="true"]) .charts h3 {
+    font-size:16px!important;
+    color:#20382a!important;
+}
+
+:is(.unigo-super-admin,[data-super-admin="true"]) .recharts-cartesian-grid line {
+    stroke:#e4ece6;
+}
+
+:is(.unigo-super-admin,[data-super-admin="true"]) .recharts-default-tooltip {
+    border:1px solid #dce6df!important;
+    border-radius:8px!important;
+    font-size:12px!important;
+}
+
+/* Shared tables */
+
+:is(.unigo-super-admin,[data-super-admin="true"]) .table {
+    background:white;
+    border-radius:12px!important;
+    overflow-x:auto;
+    border:1px solid #dce6df;
+}
+
+:is(.unigo-super-admin,[data-super-admin="true"]) table th {
+    background:#e7efe9!important;
+    color:#244b35!important;
+    font-size:11px!important;
+    padding:14px 16px!important;
+}
+
+:is(.unigo-super-admin,[data-super-admin="true"]) table td {
+    padding:14px 16px!important;
+    font-size:12px!important;
+    line-height:1.6;
+    vertical-align:middle;
+    overflow-wrap:anywhere;
+}
+
+:is(.unigo-super-admin,[data-super-admin="true"]) tbody tr:hover {
+    background:#f0f6f1;
+}
+
+/* Responsive */
+
+@media(min-width:1001px) {
+    :is(.unigo-super-admin,[data-super-admin="true"]) aside {
+        position:sticky!important;
+        top:76px!important;
+        align-self:start!important;
+        height:calc(100dvh - 76px)!important;
+        overflow-y:auto!important;
+    }
+}
+
+@media(max-width:1250px) {
+    .sa-quick-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    :is(.unigo-super-admin,[data-super-admin="true"]) .metrics {
+        grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    }
+}
+
+@media(max-width:850px) {
+    :is(.unigo-super-admin,[data-super-admin="true"]) main {
+        padding:18px!important;
+    }
+
+    .sa-hero {
+        min-height:230px;
+        padding:25px;
+        background-image:
+            linear-gradient(90deg,#103e30f5,#103e3070),
+            url("/images/campus.jpg");
+    }
+
+    :is(.unigo-super-admin,[data-super-admin="true"]) .charts {
+        grid-template-columns:1fr!important;
+    }
+}
+
+@media(max-width:600px) {
+    .sa-hero {
+        padding:22px;
+    }
+
+    .sa-hero h2 {
+        font-size:27px!important;
+    }
+
+    .sa-eyebrow {
+        font-size:9px;
+        letter-spacing:1px;
+    }
+
+    .sa-live-label {
+        display:none;
+    }
+
+    .sa-quick-card {
+        padding:13px;
+    }
+
+    :is(.unigo-super-admin,[data-super-admin="true"]) .metrics {
+        grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    }
+
+    :is(.unigo-super-admin,[data-super-admin="true"]) .metrics strong {
+        font-size:24px!important;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .sa-quick-card,
+    .sa-hero-actions a {
+        transition:none;
+    }
+}

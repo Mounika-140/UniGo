@@ -1,0 +1,599 @@
+
+/* UNIGO COLLEGE ADMIN DASHBOARD */
+
+.unigo-admin {
+    --ua-green: #124b37;
+    --ua-dark: #103e30;
+    --ua-border: #dce6df;
+    --ua-muted: #68776e;
+    background: #f5f7f6;
+    min-height: calc(100dvh - 76px);
+    grid-template-columns: 245px minmax(0,1fr) !important;
+}
+
+.unigo-admin * {
+    box-sizing: border-box;
+}
+
+.unigo-admin main {
+    min-width: 0;
+    width: 100%;
+    padding: 28px 32px !important;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.unigo-admin main > h1 {
+    font-size: 30px !important;
+    letter-spacing: -.9px;
+    margin: 0 !important;
+    color: #172820;
+}
+
+/* Sidebar */
+
+.unigo-admin aside {
+    background: var(--ua-dark) !important;
+    border: 0 !important;
+    color: white !important;
+    padding: 24px 16px !important;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.unigo-admin aside .side-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 5px 24px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #ffffff25;
+}
+
+.unigo-admin aside .side-identity > span {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #dcebe0;
+    color: #124b37;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.unigo-admin aside b {
+    color: #fff !important;
+    font-size: 15px;
+}
+
+.unigo-admin aside small {
+    display: block;
+    color: #b6cfc0 !important;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+.unigo-admin aside a {
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px !important;
+    border-radius: 8px;
+    color: #d9e8df !important;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.unigo-admin aside a svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+.unigo-admin aside a:hover {
+    background: #ffffff12 !important;
+}
+
+.unigo-admin aside a.active {
+    background: #e1eee4 !important;
+    color: #103e30 !important;
+    font-weight: 650;
+}
+
+.unigo-admin aside button {
+    margin-top: 24px !important;
+    background: transparent !important;
+    color: #e2eee6 !important;
+    border: 1px solid #ffffff35 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 8px;
+}
+
+/* Welcome banner */
+
+.ua-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 28px 32px;
+    border-radius: 14px;
+    background: linear-gradient(115deg,#103e30,#28634a);
+    color: #fff;
+}
+
+.ua-welcome > div {
+    min-width: 0;
+}
+
+.ua-welcome span {
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    font-weight: 650;
+    color: #bed8c5;
+}
+
+.unigo-admin .ua-welcome h2 {
+    font-size: 28px;
+    color: #fff !important;
+    margin: 10px 0 !important;
+}
+
+.ua-welcome p {
+    color: #dce9df;
+    font-size: 13px;
+    margin: 0 0 12px !important;
+}
+
+.ua-welcome small {
+    color: #c5dccb;
+    font-size: 12px;
+}
+
+.ua-create {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background: #fff;
+    color: #103e30 !important;
+    padding: 13px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none !important;
+    white-space: nowrap;
+}
+
+/* Filters */
+
+.unigo-admin .filters,
+.unigo-admin .ua-date-filters {
+    background: white;
+    border: 1px solid var(--ua-border);
+    border-radius: 12px;
+    padding: 14px !important;
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0 !important;
+}
+
+.unigo-admin .filters > * {
+    flex: 1 1 160px;
+    min-width: 0;
+}
+
+.unigo-admin .filters input,
+.unigo-admin .filters select,
+.unigo-admin .ua-date-filters input {
+    min-height: 43px;
+    background: #fff;
+    border: 1px solid #d6e0d9;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.unigo-admin .ua-date-filters label {
+    flex: 1 1 160px;
+    font-size: 12px;
+    color: var(--ua-muted);
+}
+
+.unigo-admin .ua-date-filters input {
+    width: 100%;
+}
+
+.unigo-admin .ua-date-filters button {
+    min-height: 43px;
+    width: auto;
+}
+
+/* All dashboard statistics */
+
+.unigo-admin .metrics {
+    display: grid !important;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 14px !important;
+    margin: 0 !important;
+}
+
+.unigo-admin .metrics > div {
+    min-width: 0;
+    min-height: 108px;
+    background: #fff;
+    border: 1px solid var(--ua-border);
+    border-radius: 12px;
+    padding: 18px !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 9px;
+    font-size: 12px;
+    color: var(--ua-muted);
+    box-shadow: 0 3px 10px #123d2b05;
+    position: relative;
+    overflow: hidden;
+}
+
+.unigo-admin .metrics > div::after {
+    content: "";
+    position: absolute;
+    right: -15px;
+    top: -20px;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #eaf2ec;
+    pointer-events: none;
+}
+
+.unigo-admin .metrics strong {
+    font-size: 30px !important;
+    color: var(--ua-green);
+    letter-spacing: -.8px;
+    position: relative;
+    z-index: 1;
+}
+
+.unigo-admin .metrics > div:nth-child(5) strong {
+    color: #a7792d;
+}
+
+.unigo-admin .metrics > div:nth-child(7) strong {
+    color: #b64a43;
+}
+
+/* Analytics */
+
+.unigo-admin .charts {
+    display: grid !important;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 18px !important;
+    margin: 0 !important;
+}
+
+.unigo-admin .charts .box {
+    min-width: 0;
+    background: #fff;
+    border: 1px solid var(--ua-border);
+    border-radius: 14px;
+    padding: 20px !important;
+    margin: 0 !important;
+}
+
+.unigo-admin .charts .box:first-child {
+    grid-column: 1 / -1;
+}
+
+.unigo-admin .charts h3 {
+    font-size: 16px !important;
+    margin: 0 0 20px !important;
+    color: #20382a;
+}
+
+.unigo-admin .recharts-responsive-container {
+    min-width: 0;
+}
+
+/* Event management */
+
+.unigo-admin.admin-events main > .btn {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 8px;
+}
+
+.unigo-admin.admin-events main > .btn::before {
+    content: "+";
+    font-size: 20px;
+    line-height: 1;
+}
+
+.unigo-admin.admin-events article.spread {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 22px !important;
+    background: #fff;
+    border: 1px solid var(--ua-border);
+    border-left: 4px solid #28634a;
+    border-radius: 12px;
+    margin: 0 !important;
+}
+
+.unigo-admin.admin-events article.spread > div:first-child {
+    flex: 1 1 240px;
+}
+
+.unigo-admin.admin-events article.spread > div:first-child > a {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ua-green);
+    text-decoration: none;
+}
+
+.unigo-admin.admin-events article.spread p {
+    font-size: 13px;
+    color: var(--ua-muted);
+    margin: 9px 0 0 !important;
+}
+
+.unigo-admin.admin-events article.spread .row a {
+    padding: 10px 16px;
+    border: 1px solid #b9cec0;
+    border-radius: 7px;
+    color: var(--ua-green);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Registration and certificate tables */
+
+.unigo-admin .table {
+    background: white;
+    border: 1px solid var(--ua-border);
+    border-radius: 12px;
+    overflow-x: auto;
+    width: 100%;
+    margin: 0 !important;
+}
+
+.unigo-admin table {
+    width: 100%;
+    min-width: 820px;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.unigo-admin th {
+    background: #e9f1eb !important;
+    color: #315441 !important;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 16px !important;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.unigo-admin td {
+    padding: 16px !important;
+    border-bottom: 1px solid #e7ede9;
+    vertical-align: top;
+    line-height: 1.8;
+    color: #52645a;
+}
+
+.unigo-admin td b {
+    color: #20382a;
+}
+
+.unigo-admin tbody tr:hover {
+    background: #f7faf8;
+}
+
+.unigo-admin td button,
+.unigo-admin td a {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 11px;
+    font-size: 11px;
+    border-radius: 6px;
+    margin: 5px 5px 0 0;
+    text-decoration: none;
+}
+
+.unigo-admin td a {
+    border: 1px solid #c5d8ca;
+    color: var(--ua-green);
+}
+
+.unigo-admin td .row {
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.unigo-admin td .badge {
+    display: inline-flex;
+    font-size: 10px;
+    padding: 5px 9px;
+    border-radius: 5px;
+}
+
+.unigo-admin .badge.VERIFIED,
+.unigo-admin .badge.NOT_REQUIRED {
+    background: #e2f1e6;
+    color: #286343;
+}
+
+.unigo-admin .badge.PENDING {
+    background: #fff2d9;
+    color: #95671a;
+}
+
+.unigo-admin .badge.REJECTED {
+    background: #fce8e5;
+    color: #a63e35;
+}
+
+/* Create and edit event */
+
+.unigo-admin.admin-new main > form,
+.unigo-admin.admin-edit main > form {
+    width: 100% !important;
+    max-width: 100% !important;
+    background: white;
+    border: 1px solid var(--ua-border);
+    border-radius: 14px;
+    padding: 28px !important;
+    margin: 0 !important;
+}
+
+.unigo-admin form label {
+    font-size: 13px;
+    font-weight: 550;
+}
+
+.unigo-admin form input,
+.unigo-admin form textarea,
+.unigo-admin form select {
+    border-radius: 8px;
+    border: 1px solid #d6e0d9;
+}
+
+.unigo-admin form input:focus,
+.unigo-admin form textarea:focus,
+.unigo-admin form select:focus {
+    outline: 2px solid #a8c8b4;
+    outline-offset: 1px;
+}
+
+/* Attendance and reports */
+
+.unigo-admin.admin-attendance main > .box {
+    border-radius: 14px;
+    border: 1px solid var(--ua-border);
+    padding: 24px;
+    background: white;
+}
+
+.unigo-admin.admin-reports main > h2,
+.unigo-admin.admin-overview main > h2 {
+    font-size: 20px;
+    margin: 10px 0 0 !important;
+}
+
+.unigo-admin.admin-reports main > .row,
+.unigo-admin.admin-overview main > .row {
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.unigo-admin button {
+    border-radius: 7px;
+}
+
+/* Responsive layout */
+
+@media(max-width:1200px) {
+    .unigo-admin .metrics {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+
+    .unigo-admin main {
+        padding: 22px !important;
+    }
+}
+
+@media(max-width:950px) {
+    .unigo-admin {
+        grid-template-columns: 200px minmax(0,1fr) !important;
+    }
+
+    .unigo-admin .metrics {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .unigo-admin .charts {
+        grid-template-columns: minmax(0,1fr);
+    }
+
+    .ua-welcome {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media(max-width:720px) {
+    .unigo-admin {
+        display: flex !important;
+        flex-direction: column;
+    }
+
+    .unigo-admin aside {
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
+        display: flex !important;
+        flex-direction: row;
+        overflow-x: auto;
+        align-items: center;
+        padding: 12px !important;
+    }
+
+    .unigo-admin aside .side-identity {
+        display: none;
+    }
+
+    .unigo-admin aside a {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    .unigo-admin aside button {
+        flex-shrink: 0;
+        margin: 0 !important;
+        white-space: nowrap;
+    }
+
+    .unigo-admin main {
+        padding: 16px !important;
+    }
+
+    .ua-welcome {
+        padding: 22px;
+    }
+
+    .unigo-admin .ua-welcome h2 {
+        font-size: 23px;
+    }
+
+    .unigo-admin .metrics strong {
+        font-size: 25px !important;
+    }
+
+    .unigo-admin .metrics > div {
+        padding: 14px !important;
+    }
+
+    .unigo-admin.admin-new main > form,
+    .unigo-admin.admin-edit main > form {
+        padding: 18px !important;
+    }
+}
